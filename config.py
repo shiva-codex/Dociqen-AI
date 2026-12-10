@@ -64,7 +64,7 @@ GOOGLE_USERINFO_URL = "https://www.googleapis.com/oauth2/v3/userinfo"
 
 # --- LLM (Groq) -----------------------------------------------------------
 GROQ_API_KEY = _env("GROQ_API_KEY")
-GROQ_MODEL = _env("GROQ_MODEL", "llama-3.3-70b-versatile")
+GROQ_MODEL = _env("GROQ_MODEL", "openai/gpt-oss-120b")
 GROQ_BASE_URL = _env("GROQ_BASE_URL", "https://api.groq.com/openai/v1").rstrip("/")
 MAX_CONTEXT_CHARS = _env_int("MAX_CONTEXT_CHARS", 9000)
 HISTORY_MESSAGES = _env_int("HISTORY_MESSAGES", 8)
