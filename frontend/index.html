@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-state="auth">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dociqen AI</title>
+  <meta name="description" content="Ask questions about your documents and get answers that cite their sources.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f6f4">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script src="/theme-boot.js"></script>
+  <link rel="preload" href="/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/vendor/fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<!-- Icon sprite: Lucide icons (ISC licence) plus the Dociqen mark, referenced with <use> -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-brand" viewBox="0 0 24 24"><path d="M6.5 3.5h7.6L19 8.4v11.1a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M14 3.5v5h5"/><rect x="8" y="12.4" width="8.6" height="3.4" rx="0.9" style="fill:var(--mark-solid);stroke:none"/><path d="M8 10h5M8 18h4"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/></symbol>
+    <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01"/><path d="M3 12h.01"/><path d="M3 19h.01"/><path d="M8 5h13"/><path d="M8 12h13"/><path d="M8 19h13"/></symbol>
+    <symbol id="i-hash" viewBox="0 0 24 24"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></symbol>
+    <symbol id="i-verify" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m17 8-5-5-5 5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></symbol>
+    <symbol id="i-mic-off" viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M15 9.34V5a3 3 0 0 0-5.68-1.33"/><path d="M16.95 16.95A7 7 0 0 1 5 12v-2"/><path d="M18.89 13.23A7 7 0 0 0 19 12v-2"/><path d="m2 2 20 20"/><path d="M9 9v3a3 3 0 0 0 5.12 2.12"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+    <symbol id="i-files" viewBox="0 0 24 24"><path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/><path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z"/><path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-cloud-upload" viewBox="0 0 24 24"><path d="M12 13v8"/><path d="M5 16.75A7 7 0 1115.71 9h1.79a4.5 4.5 0 011.5 8.742"/><path d="m9 16 3-3 3 3"/></symbol>
+    <symbol id="i-command" viewBox="0 0 24 24"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></symbol>
+  </defs>
+</svg>
+
+<div id="boot" class="boot" aria-hidden="true">
+  <svg class="i" aria-hidden="true"><use href="#i-brand"/></svg>
+</div>
+
+<!-- ============================== AUTH ============================== -->
+<main id="auth-view" class="auth">
+  <section class="auth-aside" aria-label="About Dociqen AI">
+    <div class="brand"><svg class="i" aria-hidden="true"><use href="#i-brand"/></svg><span class="wordmark">Dociqen</span></div>
+
+    <div class="auth-pitch">
+      <h1>Ask your documents. Check every answer against its source.</h1>
+      <p>Upload contracts, reports and scans. Dociqen answers from the text and shows the page behind each claim. Speak your question if you prefer, and have the answer read back.</p>
+
+      <figure class="folio" aria-label="Example: an answer next to the passage it came from">
+        <div class="folio-page">
+          <div class="folio-head"><span class="folio-name">quarterly-report.pdf</span><span>Page 4</span></div>
+          <p>Operating costs held flat across the period. <mark>Revenue reached 4.2 million dollars in the third quarter, driven mainly by cloud subscriptions.</mark> Services revenue was unchanged.</p>
+        </div>
+        <div class="folio-answer">
+          <p class="folio-q">What was third-quarter revenue?</p>
+          <p class="folio-a">Revenue reached 4.2 million dollars, driven mainly by cloud subscriptions<span class="cite" aria-hidden="true">1</span></p>
+        </div>
+      </figure>
+    </div>
+
+    <p class="auth-foot">Each thread keeps its own documents, visible only to your account.</p>
+  </section>
+
+  <section class="auth-main">
+    <div class="auth-card">
+      <div class="brand"><svg class="i" aria-hidden="true"><use href="#i-brand"/></svg><span class="wordmark">Dociqen</span></div>
+      <h2 id="auth-heading">Sign in to Dociqen</h2>
+      <p class="auth-sub" id="auth-sub">Pick up where you left off.</p>
+
+      <div class="tabs" role="tablist" aria-label="Account">
+        <button class="tab" role="tab" id="tab-login" aria-selected="true" aria-controls="auth-form" data-mode="login" type="button">Sign in</button>
+        <button class="tab" role="tab" id="tab-register" aria-selected="false" aria-controls="auth-form" data-mode="register" type="button">Create account</button>
+      </div>
+
+      <form id="auth-form" class="form" novalidate role="tabpanel" aria-labelledby="tab-login">
+        <div class="field" id="name-field" hidden>
+          <label for="auth-name">Full name</label>
+          <input class="input" id="auth-name" name="name" type="text" autocomplete="name" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input class="input" id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+        </div>
+        <div class="field">
+          <label for="auth-password">Password</label>
+          <div class="input-wrap">
+            <input class="input" id="auth-password" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+            <button class="icon-btn" id="pw-toggle" type="button" aria-label="Show password" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+        </div>
+        <p class="form-error" id="auth-error" role="alert" hidden></p>
+        <button class="btn btn-primary btn-block" id="auth-submit" type="submit">Sign in</button>
+      </form>
+
+      <div class="divider" aria-hidden="true">or</div>
+
+      <button class="btn btn-block btn-google" id="google-btn" type="button">
+        <svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/><path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09C6.22 6.86 8.87 4.75 12 4.75z"/></svg>
+        Continue with Google
+      </button>
+
+      <p class="auth-legal">Passwords need at least 8 characters. Signing in with Google never shares your password with Dociqen.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============================== APP ============================== -->
+<div id="app" class="app">
+  <aside id="sidebar" class="sidebar" aria-label="Threads">
+    <div class="sidebar-head">
+      <div class="brand"><svg class="i" aria-hidden="true"><use href="#i-brand"/></svg><span class="wordmark">Dociqen</span></div>
+      <button class="icon-btn" id="sidebar-collapse" type="button" aria-label="Close sidebar" data-tip="Close sidebar" data-tip-pos="bottom-end"><svg class="i" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+    </div>
+
+    <div class="sidebar-top">
+      <button class="btn new-thread" id="new-thread" type="button"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>New thread</button>
+      <label class="search">
+        <span class="sr-only">Search threads</span>
+        <svg class="i" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="history-search" type="search" placeholder="Search threads" autocomplete="off" spellcheck="false">
+        <kbd class="kbd" aria-hidden="true">Ctrl K</kbd>
+      </label>
+    </div>
+
+    <nav class="history" id="history" aria-label="Thread history"></nav>
+
+    <div class="sidebar-foot">
+      <div class="theme-seg" role="group" aria-label="Theme">
+        <button type="button" data-theme-choice="light" aria-pressed="false"><svg class="i i-sm" aria-hidden="true"><use href="#i-sun"/></svg>Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false"><svg class="i i-sm" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button>
+        <button type="button" data-theme-choice="system" aria-pressed="true"><svg class="i i-sm" aria-hidden="true"><use href="#i-monitor"/></svg>System</button>
+      </div>
+      <div class="profile">
+        <span class="avatar" id="profile-avatar" aria-hidden="true"></span>
+        <span class="profile-text"><span class="profile-name" id="profile-name"></span><span class="profile-email" id="profile-email"></span></span>
+        <button class="icon-btn" id="logout" type="button" aria-label="Sign out" data-tip="Sign out" data-tip-pos="top-end"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg></button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim"></div>
+
+  <section class="workspace" id="workspace" aria-label="Workspace">
+    <header class="topbar">
+      <button class="icon-btn topbar-toggle" id="sidebar-open" type="button" aria-label="Open sidebar" data-tip="Open sidebar" data-tip-pos="bottom-start"><svg class="i" aria-hidden="true"><use href="#i-sidebar"/></svg></button>
+      <button class="thread-title" id="thread-title" type="button" disabled title="Rename thread"><span id="thread-title-text">New thread</span><svg class="i i-sm" aria-hidden="true"><use href="#i-pencil"/></svg></button>
+      <div class="topbar-right">
+        <span class="doc-count" id="doc-count" hidden><svg class="i i-sm" aria-hidden="true"><use href="#i-file"/></svg><span id="doc-count-text"></span></span>
+        <button class="icon-btn" id="autoread-btn" type="button" aria-pressed="false" aria-label="Read answers aloud" data-tip="Read answers aloud: off" data-tip-pos="bottom-end"><svg class="i" aria-hidden="true"><use href="#i-volume-off"/></svg></button>
+      </div>
+    </header>
+
+    <div class="thread" id="thread" tabindex="-1">
+      <div class="column">
+        <div class="welcome" id="welcome">
+          <header class="hero">
+            <p class="greeting" id="greeting">Welcome</p>
+            <h1>Ask your documents anything.</h1>
+            <p class="hero-sub">Attach a PDF, Word file, text file or image, then type or speak your question. Every answer lists the pages it came from, so you can check it.</p>
+          </header>
+          <p class="notice" id="llm-notice" hidden>No language model key is set. Add <code>GROQ_API_KEY</code> to <code>.env</code> and restart the server for full answers. Until then, Dociqen returns the matching passages from your documents.</p>
+
+          <section class="section" aria-labelledby="start-heading">
+            <h2 class="section-title" id="start-heading">Start with</h2>
+            <div class="features" role="list">
+              <button class="feature" role="listitem" type="button" data-suggest="chat"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Chat with AI</strong><span class="feature-desc">Ask a general question. No document needed.</span></button>
+              <button class="feature" role="listitem" type="button" data-suggest="summarize"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-sparkles"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Document intelligence</strong><span class="feature-desc">Summarize a file and get the main points with page references.</span></button>
+              <button class="feature" role="listitem" type="button" data-suggest="figures"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-hash"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Pull out figures and dates</strong><span class="feature-desc">Find amounts, deadlines and names, each tied to its page.</span></button>
+              <button class="feature" role="listitem" type="button" data-suggest="verify"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-verify"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Check a claim</strong><span class="feature-desc">See whether a document supports a statement, and where.</span></button>
+              <button class="feature" role="listitem" type="button" data-suggest="web"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-globe"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Smart search</strong><span class="feature-desc">Search the live web and get answers with links to the sources.</span></button>
+              <button class="feature" role="listitem" type="button" data-suggest="voice"><span class="feature-icon"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></span><svg class="i i-sm feature-go" aria-hidden="true"><use href="#i-arrow-right"/></svg><strong>Ask by voice</strong><span class="feature-desc">Speak your question and have the answer read back to you.</span></button>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="docs-heading">
+            <h2 class="section-title" id="docs-heading">Your documents</h2>
+            <div class="library">
+              <button class="dropzone" id="dropzone" type="button">
+                <span class="dz-icon"><svg class="i" aria-hidden="true"><use href="#i-cloud-upload"/></svg></span>
+                <strong>Drop files here, or browse</strong>
+                <span id="dropzone-note">PDF, DOCX, TXT, PNG or JPG, up to 25 MB each</span>
+              </button>
+              <div class="doc-cards" id="recent-docs"></div>
+            </div>
+          </section>
+
+          <section class="section" id="recent-section" aria-labelledby="recent-heading" hidden>
+            <h2 class="section-title" id="recent-heading">Recent conversations</h2>
+            <div class="convo-list" id="recent-convos"></div>
+          </section>
+        </div>
+        <div class="messages" id="messages" aria-live="off"></div>
+      </div>
+    </div>
+
+    <div class="dock-wrap">
+      <div class="dock-inner">
+
+        <div class="speaking" id="speaking" hidden role="status">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Reading aloud</span>
+          <button class="speaking-stop" id="speaking-stop" type="button" aria-label="Stop reading aloud" data-tip="Stop reading"><svg class="i i-sm" aria-hidden="true"><use href="#i-stop"/></svg></button>
+        </div>
+
+        <div class="jump" id="jump" hidden><button class="btn" id="jump-btn" type="button"><svg class="i i-sm" aria-hidden="true"><use href="#i-down"/></svg>Jump to latest</button></div>
+
+        <div class="pop" id="voice-pop" role="dialog" aria-labelledby="voice-pop-title" hidden>
+          <div class="pop-head">
+            <h2 id="voice-pop-title">Voice</h2>
+            <button class="icon-btn" id="voice-pop-close" type="button" aria-label="Close voice settings"><svg class="i i-sm" aria-hidden="true"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="pop-body">
+            <div class="field">
+              <label for="voice-lang">I speak</label>
+              <select class="input select" id="voice-lang">
+                <option value="en-IN">English (India)</option>
+                <option value="en-US">English (United States)</option>
+                <option value="en-GB">English (United Kingdom)</option>
+                <option value="hi-IN">Hindi</option>
+                <option value="es-ES">Spanish</option>
+                <option value="fr-FR">French</option>
+                <option value="de-DE">German</option>
+                <option value="pt-BR">Portuguese (Brazil)</option>
+                <option value="ar-SA">Arabic</option>
+                <option value="ja-JP">Japanese</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="voice-voice">Answers are read in</label>
+              <select class="input select" id="voice-voice"><option value="auto">Automatic</option></select>
+            </div>
+            <div class="field">
+              <label for="voice-rate">Reading speed <output id="voice-rate-out" for="voice-rate">1.0x</output></label>
+              <input type="range" id="voice-rate" min="0.7" max="1.6" step="0.1" value="1">
+            </div>
+            <label class="switch-row" for="voice-autoread">
+              <span><strong>Read answers aloud</strong><small>Starts as soon as an answer is complete.</small></span>
+              <input class="switch" type="checkbox" role="switch" id="voice-autoread">
+            </label>
+            <label class="switch-row" for="voice-autosend">
+              <span><strong>Send when I stop talking</strong><small>With reading on, the mic reopens after each answer, so you can talk back and forth.</small></span>
+              <input class="switch" type="checkbox" role="switch" id="voice-autosend">
+            </label>
+            <div class="pop-actions">
+              <button class="btn" id="voice-test" type="button"><svg class="i i-sm" aria-hidden="true"><use href="#i-volume"/></svg>Play sample</button>
+            </div>
+            <p class="pop-note" id="voice-note">Dictation uses your browser's speech service. Chrome and Edge send the audio to their provider to turn it into text. Your documents are never read aloud to anyone but you.</p>
+          </div>
+        </div>
+
+        <form class="dock" id="composer" autocomplete="off">
+          <div class="attachments" id="attachments" hidden></div>
+          <div class="listen" id="listen" hidden role="status" data-level="idle">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="listen-text" id="listen-text">Listening</span>
+            <button class="text-btn" id="listen-stop" type="button">Done</button>
+          </div>
+          <label class="sr-only" for="input">Message</label>
+          <textarea id="input" rows="1" placeholder="Ask about your documents, or anything else" maxlength="8000"></textarea>
+          <div class="dock-bar">
+            <div class="dock-left">
+              <button class="icon-btn" id="attach-btn" type="button" aria-label="Attach files" data-tip="Attach files" data-tip-pos="top-start"><svg class="i" aria-hidden="true"><use href="#i-paperclip"/></svg></button>
+              <button class="toggle" id="search-toggle" type="button" aria-pressed="false" aria-label="Search the web for this message" data-tip="Search the web for this message"><svg class="i i-sm" aria-hidden="true"><use href="#i-globe"/></svg><span class="toggle-label">Search</span></button>
+              <button class="icon-btn" id="voice-settings-btn" type="button" aria-label="Voice settings" aria-expanded="false" aria-controls="voice-pop" data-tip="Voice settings"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+              <input id="file-input" type="file" multiple hidden accept=".pdf,.docx,.txt,.png,.jpg,.jpeg">
+            </div>
+            <div class="dock-right">
+              <button class="mic" id="mic-btn" type="button" aria-pressed="false" aria-label="Speak your question" data-tip="Speak your question" data-tip-pos="top-end"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg></button>
+              <button class="send" id="send-btn" type="submit" aria-label="Send message" data-tip="Send (Enter)" data-tip-pos="top-end" disabled><svg class="i" aria-hidden="true"><use href="#i-arrow-up"/></svg></button>
+              <button class="send stop" id="stop-btn" type="button" aria-label="Stop generating" data-tip="Stop" data-tip-pos="top-end" hidden><svg class="i" aria-hidden="true"><use href="#i-stop"/></svg></button>
+            </div>
+          </div>
+        </form>
+        <p class="fine">Answers can contain errors. Check the cited sources before relying on them.</p>
+      </div>
+    </div>
+
+    <div class="drop" id="drop" hidden>
+      <div class="drop-box">
+        <svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>
+        <strong>Drop files to attach</strong>
+        <span>PDF, DOCX, TXT, PNG or JPG, up to 25 MB each</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================== MODALS ============================== -->
+<dialog id="rename-dialog" aria-labelledby="rename-heading">
+  <form id="rename-form" method="dialog">
+    <div class="dialog-body">
+      <h2 id="rename-heading">Rename thread</h2>
+      <div class="field">
+        <label class="sr-only" for="rename-input">Thread title</label>
+        <input class="input" id="rename-input" type="text" maxlength="120" required>
+      </div>
+      <p class="form-error" id="rename-error" role="alert" hidden></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-heading">
+  <form id="delete-form" method="dialog">
+    <div class="dialog-body">
+      <h2 id="delete-heading">Delete this thread?</h2>
+      <p id="delete-text"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn" type="button" data-close>Cancel</button>
+      <button class="btn btn-danger" type="submit">Delete thread</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="/vendor/marked.min.js" defer></script>
+<script src="/vendor/purify.min.js" defer></script>
+<script src="/vendor/highlight.min.js" defer></script>
+<script type="module" src="/script.js"></script>
+</body>
+</html>

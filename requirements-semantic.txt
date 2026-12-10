@@ -1,0 +1,3 @@
+# Optional: dense sentence embeddings (EMBEDDING_BACKEND=sbert). Large download (PyTorch).
+-r requirements.txt
+sentence-transformers>=3.0
